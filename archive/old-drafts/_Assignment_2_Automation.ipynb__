@@ -1,0 +1,139 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "0d039674-167a-4d62-a695-b52fa3f280b7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "server_logs = \"\"\"\n",
+    "[INFO] 192.168.1.1 - User Logged In\n",
+    "[ERROR] 10.0.0.5 - Database Connection Failed\n",
+    "[INFO] 192.168.1.2 - Page Loaded\n",
+    "[CRITICAL] 172.16.0.4 - Server Overheating!\n",
+    "[ERROR] 10.0.0.9 - Password Invalid\n",
+    "\"\"\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "60a0560f-aaff-4438-b991-9f79967e544d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Critical Issues:\n",
+      "('10.0.0.5', 'Database Connection Failed')\n",
+      "('172.16.0.4', 'Server Overheating!')\n",
+      "('10.0.0.9', 'Password Invalid')\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Split the server_logs string into individual lines\n",
+    "lines = server_logs.strip().split(\"\\n\")\n",
+    "\n",
+    "# Create an empty list to store critical issues\n",
+    "critical_issues = []\n",
+    "\n",
+    "# Read each line using a for loop\n",
+    "for line in lines:\n",
+    "    # Check if the line contains [ERROR] or [CRITICAL]\n",
+    "    if \"[ERROR]\" in line or \"[CRITICAL]\" in line:\n",
+    "        # Extract IP address and warning message\n",
+    "        parts = line.split(\" - \")\n",
+    "        ip_address = parts[0].split()[-1]\n",
+    "        message = parts[1]\n",
+    "\n",
+    "        # Add to the clean list\n",
+    "        critical_issues.append((ip_address, message))\n",
+    "\n",
+    "# Print the result\n",
+    "print(\"Critical Issues:\")\n",
+    "for issue in critical_issues:\n",
+    "    print(issue)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "a78752b0-1eff-4542-b62c-cccca049837d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Critical Issues Found:\n",
+      "('192.168.1.15', 'Database connection failed')\n",
+      "('192.168.1.25', 'Server overheating detected')\n",
+      "('192.168.1.35', 'Unauthorized access attempt')\n"
+     ]
+    }
+   ],
+   "source": [
+    "server_logs = \"\"\"\n",
+    "2026-06-20 09:15:21 [INFO] 192.168.1.10 User login successful\n",
+    "2026-06-20 09:16:05 [ERROR] 192.168.1.15 Database connection failed\n",
+    "2026-06-20 09:17:33 [INFO] 192.168.1.20 File uploaded successfully\n",
+    "2026-06-20 09:18:44 [CRITICAL] 192.168.1.25 Server overheating detected\n",
+    "2026-06-20 09:19:12 [INFO] 192.168.1.30 Scheduled backup completed\n",
+    "2026-06-20 09:20:55 [ERROR] 192.168.1.35 Unauthorized access attempt\n",
+    "\"\"\"\n",
+    "\n",
+    "# Step 3: Parsing Engine\n",
+    "\n",
+    "lines = server_logs.strip().split(\"\\n\")\n",
+    "\n",
+    "critical_issues = []\n",
+    "\n",
+    "for line in lines:\n",
+    "    if \"[ERROR]\" in line or \"[CRITICAL]\" in line:\n",
+    "        parts = line.split()\n",
+    "        ip_address = parts[3]\n",
+    "        warning_message = \" \".join(parts[4:])\n",
+    "        critical_issues.append((ip_address, warning_message))\n",
+    "\n",
+    "# Step 4: Output Generation\n",
+    "\n",
+    "print(\"Critical Issues Found:\")\n",
+    "\n",
+    "for issue in critical_issues:\n",
+    "    print(issue)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ba7c1ce4-39f8-4d19-be19-9f1f3acb71a9",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "anaconda-2025.12-py312",
+   "language": "python",
+   "name": "conda-env-anaconda-2025.12-py312-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.12"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
